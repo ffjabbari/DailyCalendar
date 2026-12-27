@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>001 · The idea and architecture</title>
+<link rel="stylesheet" href="cards.css">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head><body>
+<nav class="topnav"><a class="back" href="index.html">← All cards</a><span class="title">001 · The idea and architecture</span></nav>
+<div class="hero"><div class="label">Card 001 · Idea · Dec 27, 2026</div><h1>DailyCalendar: a calendar that schedules for you</h1>
+<p>Everything Google Calendar does (events, calendars, invitations, reminders, time zones, booking pages, focus time), plus an agent that finds times, books and moves meetings, protects focus time, prepares Fred for each meeting, and answers "what's my day like?", by voice or text.</p></div>
+<div class="layout"><aside class="toc"><h4>On this page</h4>
+<a href="#one">The idea in one minute</a><a href="#google">What Google Calendar does today</a><a href="#superset">What we add: the agentic superset</a><a href="#talk">Voice and text</a><a href="#agents">The agents</a><a href="#arch">Architecture on AWS</a><a href="#flow">Booking a meeting by voice</a><a href="#data">What it stores</a><a href="#daily">DailyTaskable: its daily tasks</a><a href="#connect">How it connects to the other Daily apps</a><a href="#google-sync">Living next to Google Calendar</a><a href="#decide">Decisions to make</a><a href="#next">Next steps</a></aside>
+<main class="main">
+<div class="section" id="one"><div class="sh"><h2>The idea in one minute</h2></div>
+<div class="say"><b>Fred's idea</b>DailyCalendar is a superset of what Google Calendar does, but an agentic AI version that supports both voice and text, DailyTaskable and connected to the other Daily apps.</div>
+<div class="card"><ul><li>Say "find an hour with Bill next week" and the agent proposes times that fit both calendars, Fred's working hours and his focus time.</li><li>Every event can come with a DailyMeetings room, an agenda in DailyDocuments and prep notes from DailyNotes.</li><li>Ten minutes before a meeting, a short briefing: who, why, the agenda, and what was promised last time.</li><li>The morning tile shows today's schedule, conflicts, and free blocks worth protecting.</li></ul></div>
+</div>
+
+<div class="section" id="google"><div class="sh"><h2>What Google Calendar does today</h2></div>
+<div class="card flush"><table>
+<tr><th>Area</th><th>What Google Calendar does</th></tr>
+<tr><td><b>Events</b></td><td>One-time and repeating events, all-day events, location, description, attachments, colors</td></tr>
+<tr><td><b>Calendars</b></td><td>Several calendars, shared calendars, subscribed calendars (ICS), holidays</td></tr>
+<tr><td><b>People</b></td><td>Invitations and RSVPs, guest permissions, find a time across people, rooms and resources</td></tr>
+<tr><td><b>Time</b></td><td>Time zones, world clock, working hours and location, focus time, out of office</td></tr>
+<tr><td><b>Booking</b></td><td>Appointment schedules (booking pages) that others book into</td></tr>
+<tr><td><b>Reminders</b></td><td>Notifications by app and email, default reminders per calendar</td></tr>
+<tr><td><b>Elsewhere</b></td><td>Meet links on events, events from Gmail, tasks on the calendar, web and phone apps, search</td></tr>
+</table></div>
+<div class="note">From the public product. Everything here is in version 1's scope to match, unless card 002 says Later.</div>
+</div>
+
+<div class="section" id="superset"><div class="sh"><h2>What we add: the agentic superset</h2></div>
+<div class="card flush"><table>
+<tr><th>Capability</th><th>What the agent does</th></tr>
+<tr><td><b>Scheduling by conversation</b></td><td>"Move my 3 o'clock to tomorrow and tell Bill" finds a slot, updates the event and drafts the message for Fred's OK</td></tr>
+<tr><td><b>Negotiating times</b></td><td>Proposes three times that fit everyone's free or busy, Fred's preferences and travel time, and re-plans when someone declines</td></tr>
+<tr><td><b>Protecting focus</b></td><td>Keeps focus blocks, defends them from new invites by offering other times, and reports what got squeezed</td></tr>
+<tr><td><b>Meeting briefings</b></td><td>Before each meeting: purpose, people, agenda, open to-dos and last meeting's decisions, spoken or on screen</td></tr>
+<tr><td><b>Day planning</b></td><td>Each morning: time-boxes to-dos from DailyNotes into free blocks, if Fred agrees</td></tr>
+<tr><td><b>Smart conflicts</b></td><td>Spots double bookings, back-to-back runs without breaks, and meetings without an agenda</td></tr>
+<tr><td><b>Follow-ups</b></td><td>After a meeting, holds time for its action items</td></tr>
+</table></div>
+</div>
+
+<div class="section" id="talk"><div class="sh"><h2>Voice and text</h2></div>
+<div class="card"><ul><li>"What's my day like?"</li><li>"Book 30 minutes with Bill next week about the SBA demo."</li><li>"Block two hours tomorrow morning for the Education build."</li><li>"Move everything after 3 p.m. to Thursday."</li><li>"When am I free this week for an hour?"</li></ul></div>
+<div class="note">Every action works by voice or text, through the same agent and the same checks. Voice uses Amazon Transcribe and Polly; no audio is kept unless the app's purpose is to keep it (card 002 says where).</div>
+</div>
+
+<div class="section" id="agents"><div class="sh"><h2>The agents</h2></div>
+<div class="card flush"><table>
+<tr><th>Agent</th><th>Job</th><th>Acts on its own?</th></tr>
+<tr><td><b>Calendar agent (LangGraph)</b></td><td>Understands requests, finds times, books and moves events, answers questions</td><td>Changes Fred's own calendar; asks before inviting or messaging others</td></tr>
+<tr><td><b>Planner (daily task)</b></td><td>Morning: today's plan, conflicts, focus blocks, time-boxing suggestions</td><td>Suggests; books only with Fred's yes or a rule he set</td></tr>
+<tr><td><b>Briefer</b></td><td>Builds the pre-meeting briefing from the event, notes, documents and past meetings</td><td>Yes (read only)</td></tr>
+</table></div>
+</div>
+
+<div class="section" id="arch"><div class="sh"><h2>Architecture on AWS</h2></div>
+<div class="diagram"><h4>DailyCalendar on AWS (us-east-1, work2)</h4><div class="mermaid">
+flowchart LR
+    F(("Fred&lt;br/&gt;browser or phone")):::user --> CF["CloudFront&lt;br/&gt;React app"]:::svc
+    F -. "voice" .-> TR["Transcribe&lt;br/&gt;and Polly"]:::ai
+    CF --> API["API Gateway&lt;br/&gt;Cognito sign-in"]:::gov
+    API --> AG["Calendar agent&lt;br/&gt;LangGraph on Lambda"]:::core
+    API --> APP["Calendar API&lt;br/&gt;Lambda"]:::core
+    AG --> POL{"Policy check"}:::gov --> TOOLS["MCP tools&lt;br/&gt;events, free or busy,&lt;br/&gt;find time, booking"]:::svc
+    TOOLS --> DDB[("DynamoDB&lt;br/&gt;calendars, events,&lt;br/&gt;attendees")]:::data
+    APP --> SES["SES&lt;br/&gt;invitations, ICS"]:::svc
+    GS["Google Calendar&lt;br/&gt;sync, optional"]:::ext <--> APP
+    AG --> BR["Bedrock"]:::ai
+    SCH["EventBridge Scheduler&lt;br/&gt;reminders, starting soon"]:::svc --> APP
+    APP -- "events" --> BUS["daily-suite bus"]:::svc
+    AG -- "A2A" --> OTHER["Other Daily agents"]:::ext
+    DT["dailytask-dailycalendar-&lt;br/&gt;today"]:::core --> DDB
+    classDef user fill:#ffffff,stroke:#0073cf,stroke-width:2px,color:#0c2340
+    classDef core fill:#0c2340,stroke:#e8a020,stroke-width:2px,color:#ffffff
+    classDef gov fill:#0f3460,stroke:#0073cf,stroke-width:1.5px,color:#ffffff
+    classDef svc fill:#e8eef7,stroke:#0f3460,stroke-width:1.5px,color:#0c2340
+    classDef data fill:#fff7e6,stroke:#e8a020,stroke-width:2px,color:#0c2340
+    classDef ai fill:#fff7e6,stroke:#e8a020,stroke-width:2px,color:#0c2340
+    classDef ext fill:#e8eef7,stroke:#0f3460,stroke-width:1.5px,color:#0c2340
+</div></div>
+<div class="card flush"><table>
+<tr><th>Part</th><th>Service</th><th>Why</th></tr>
+<tr><td><b>App</b></td><td>React on S3 and CloudFront, under the private area of the website; day, week, month and agenda views</td><td>Same sign-in as the suite</td></tr>
+<tr><td><b>Events</b></td><td>DynamoDB on demand; repeating events stored as rules (RFC 5545) and expanded when read</td><td>Same standard as every calendar</td></tr>
+<tr><td><b>Invitations</b></td><td>Amazon SES sending standard calendar invitations (ICS) by email</td><td>Works with people on any calendar</td></tr>
+<tr><td><b>Reminders</b></td><td>EventBridge Scheduler; "starting soon" events to the suite</td><td>Exact times, no polling</td></tr>
+<tr><td><b>Sync</b></td><td>Google Calendar API, two-way, optional</td><td>Fred can keep using Google while version 1 grows</td></tr>
+<tr><td><b>Booking pages</b></td><td>A public page per booking type, writes into DailyCalendar</td><td>Later; needs anti-abuse care</td></tr>
+</table></div>
+</div>
+
+<div class="section" id="flow"><div class="sh"><h2>Booking a meeting by voice</h2></div>
+<div class="diagram"><h4>Booking a meeting by voice</h4><div class="mermaid">
+sequenceDiagram
+    autonumber
+    participant F as Fred
+    participant A as Calendar agent
+    participant C as Calendar store
+    participant M as DailyMeetings agent
+    participant S as SES
+    F->>A: book 30 minutes with Bill next week about the SBA demo
+    A->>C: Fred's free or busy, focus time, working hours
+    A-->>F: Tuesday 10, Wednesday 2, Thursday 11. Which one
+    F->>A: Tuesday
+    A->>M: A2A, create a room for this event
+    M-->>A: room link
+    A->>C: save the event with the room link
+    A-->>F: invite to Bill ready. Send it
+    F->>A: yes
+    A->>S: send the invitation (ICS)
+</div></div>
+</div>
+
+<div class="section" id="data"><div class="sh"><h2>What it stores</h2></div>
+<div class="card flush"><table>
+<tr><th>Thing</th><th>What it holds</th></tr>
+<tr><td><b>Calendar</b></td><td>Name, color, owner, time zone, sharing, source (own, Google, subscribed)</td></tr>
+<tr><td><b>Event</b></td><td>Title, start, end, time zone, all-day, repeat rule and exceptions, location, description, attachments, room link</td></tr>
+<tr><td><b>Attendee</b></td><td>Email, name, response, optional or required</td></tr>
+<tr><td><b>Preferences</b></td><td>Working hours, focus blocks, meeting length defaults, buffer between meetings</td></tr>
+<tr><td><b>Reminder</b></td><td>Minutes before, method</td></tr>
+<tr><td><b>Booking type</b></td><td>Length, availability window, questions, limits (later)</td></tr>
+</table></div>
+</div>
+
+<div class="section" id="daily"><div class="sh"><h2>DailyTaskable: its daily tasks</h2></div>
+<div class="card flush"><table>
+<tr><th>Task</th><th>What the Daily Tasks tile shows</th><th>When</th></tr>
+<tr><td><b>today</b></td><td>Today's events, conflicts, first meeting, free blocks</td><td>mac-login, daily</td></tr>
+<tr><td><b>week-ahead</b></td><td>Busy hours per day next week, meetings without agendas</td><td>daily, Mondays only (weekdays_only plus a day check)</td></tr>
+</table></div>
+<div class="note">Each task is a Lambda in this repo, tagged and listed in the DailyTasks registry with the <code>dailytaskable</code> module (standard <code>dailytask/1</code>). No change to DailyTasks is needed.</div>
+</div>
+
+<div class="section" id="connect"><div class="sh"><h2>How it connects to the other Daily apps</h2></div>
+<div class="card flush"><table>
+<tr><th>App</th><th>Connection</th></tr>
+<tr><td><b>DailyTasks</b></td><td>Two daily tasks (above)</td></tr>
+<tr><td><b>DailyMeetings</b></td><td>A room for each event that needs one; "starting soon" opens it</td></tr>
+<tr><td><b>DailyDocuments</b></td><td>An agenda document per meeting, linked on the event</td></tr>
+<tr><td><b>DailyNotes</b></td><td>To-dos get time slots; prep notes and follow-ups link to events</td></tr>
+</table></div>
+<div class="note">Card 003 has the whole suite.</div>
+</div>
+
+<div class="section" id="google-sync"><div class="sh"><h2>Living next to Google Calendar</h2></div>
+<div class="card"><ul><li>Google Calendar has a full public API, so two-way sync is possible: DailyCalendar can show and edit Fred's Google events.</li><li>Version 1 can start as an agent on top of Google Calendar (sync on) and later become the main calendar (sync off) when Fred chooses.</li><li>Standard invitations (ICS) mean people on Google, Outlook or Apple calendars can accept DailyCalendar invites.</li></ul></div>
+</div>
+
+<div class="section" id="decide"><div class="sh"><h2>Decisions to make</h2></div>
+<div class="card flush"><table>
+<tr><th>Question</th><th>Options</th><th>My lean, for discussion</th></tr>
+<tr><td><b>Own calendar or layer on Google</b></td><td>Own store only; Google sync; both</td><td>Both: own store, with two-way Google sync on at first</td></tr>
+<tr><td><b>Sending invitations</b></td><td>From DailyCalendar by SES; or through Google</td><td>SES with standard ICS once a sending domain is verified</td></tr>
+<tr><td><b>Booking pages</b></td><td>Version 1 or later</td><td>Later: public forms need spam and abuse protection</td></tr>
+<tr><td><b>Rooms and resources</b></td><td>Needed or not</td><td>Not needed for one person</td></tr>
+</table></div>
+</div>
+
+<div class="section" id="next"><div class="sh"><h2>Next steps</h2></div>
+<div class="card"><ol><li>Fred picks Keep, Later or Decide for each use case in card 002.</li><li>Requirements and data model cards (repeat rules and time zones need care), then the build, second in the suite order.</li></ol></div>
+</div>
+
+</main></div>
+<script src="cards.js"></script>
+</body></html>
