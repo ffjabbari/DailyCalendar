@@ -8,7 +8,7 @@
 <div class="hero"><div class="label">Card 001 · Idea · Dec 27, 2026</div><h1>DailyCalendar: a calendar that schedules for you</h1>
 <p>Everything Google Calendar does (events, calendars, invitations, reminders, time zones, booking pages, focus time), plus an agent that finds times, books and moves meetings, protects focus time, prepares Fred for each meeting, and answers "what's my day like?", by voice or text.</p></div>
 <div class="layout"><aside class="toc"><h4>On this page</h4>
-<a href="#one">The idea in one minute</a><a href="#google">What Google Calendar does today</a><a href="#superset">What we add: the agentic superset</a><a href="#talk">Voice and text</a><a href="#agents">The agents</a><a href="#arch">Architecture on AWS</a><a href="#flow">Booking a meeting by voice</a><a href="#data">What it stores</a><a href="#daily">DailyTaskable: its daily tasks</a><a href="#connect">How it connects to the other Daily apps</a><a href="#google-sync">Living next to Google Calendar</a><a href="#decide">Decisions to make</a><a href="#next">Next steps</a></aside>
+<a href="#one">The idea in one minute</a><a href="#google">What Google Calendar does today</a><a href="#superset">What we add: the agentic superset</a><a href="#v1">Version 1: wrap first</a><a href="#talk">Voice and text</a><a href="#agents">The agents</a><a href="#arch">Architecture on AWS</a><a href="#flow">Booking a meeting by voice</a><a href="#data">What it stores</a><a href="#daily">DailyTaskable: its daily tasks</a><a href="#connect">How it connects to the other Daily apps</a><a href="#google-sync">Living next to Google Calendar</a><a href="#decide">Decisions to make</a><a href="#next">Next steps</a></aside>
 <main class="main">
 <div class="section" id="one"><div class="sh"><h2>The idea in one minute</h2></div>
 <div class="say"><b>Fred's idea</b>DailyCalendar is a superset of what Google Calendar does, but an agentic AI version that supports both voice and text, DailyTaskable and connected to the other Daily apps.</div>
@@ -40,6 +40,11 @@
 <tr><td><b>Smart conflicts</b></td><td>Spots double bookings, back-to-back runs without breaks, and meetings without an agenda</td></tr>
 <tr><td><b>Follow-ups</b></td><td>After a meeting, holds time for its action items</td></tr>
 </table></div>
+</div>
+
+<div class="section" id="v1"><div class="sh"><h2>Version 1: wrap first</h2></div>
+<div class="card"><ul><li>Wrap: events live in Google Calendar (Outlook and iCloud in P2). DailyCalendar keeps a synced copy and an index over all of them, two-way (Fred's decision: both).</li><li>Own on top: one view across vendors, scheduling by conversation, find a time across vendors, briefings, the morning plan, agendas and prep notes per meeting.</li><li>Own later by configuration: events stored only in DailyCalendar, for anything Fred doesn't want in Google.</li></ul></div>
+<div class="note">Wrap: Google or Microsoft does it and we connect. Own: we do it. Each feature's mode is a setting (card 003), so a function can move from Wrap to Own later.</div>
 </div>
 
 <div class="section" id="talk"><div class="sh"><h2>Voice and text</h2></div>
@@ -84,7 +89,7 @@ flowchart LR
 <div class="card flush"><table>
 <tr><th>Part</th><th>Service</th><th>Why</th></tr>
 <tr><td><b>App</b></td><td>React on S3 and CloudFront, under the private area of the website; day, week, month and agenda views</td><td>Same sign-in as the suite</td></tr>
-<tr><td><b>Events</b></td><td>DynamoDB on demand; repeating events stored as rules (RFC 5545) and expanded when read</td><td>Same standard as every calendar</td></tr>
+<tr><td><b>Events</b></td><td>In Google Calendar (Wrap); DailyCalendar keeps a synced copy and index in DynamoDB, repeat rules in the RFC 5545 standard</td><td>One view across vendors</td></tr>
 <tr><td><b>Invitations</b></td><td>Amazon SES sending standard calendar invitations (ICS) by email</td><td>Works with people on any calendar</td></tr>
 <tr><td><b>Reminders</b></td><td>EventBridge Scheduler; "starting soon" events to the suite</td><td>Exact times, no polling</td></tr>
 <tr><td><b>Sync</b></td><td>Google Calendar API, two-way, optional</td><td>Fred can keep using Google while version 1 grows</td></tr>

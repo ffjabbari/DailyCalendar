@@ -11,53 +11,53 @@
 <a href="#how">How to read this</a><a href="#events">Events and calendars</a><a href="#people">People and invitations</a><a href="#agent">The agent</a><a href="#sync">Connections</a><a href="#seq">The morning plan</a></aside>
 <main class="main">
 <div class="section" id="how"><div class="sh"><h2>How to read this</h2></div>
-<div class="card"><ul><li>Google has it? says whether Google Calendar does this today (Yes, Partly or No). No means it is part of the agentic superset.</li><li>Version 1 is my proposal for what to build first: Keep, Later, or Decide (Fred chooses).</li><li>Proposed now: 12 of 23 use cases kept for version 1.</li><li>IDs are stable so requirements and tests can trace to them.</li></ul></div>
+<div class="card"><ul><li>Google has it? says whether Google Calendar does this today (Yes, Partly or No). No means it is part of the agentic superset.</li><li>Version 1 is my proposal for what to build first: Keep, Later, or Decide (Fred chooses).</li><li>Mode: <b>Wrap</b> (Google or Microsoft does it; we connect), <b>Own</b> (we do it), <b>Both</b> (theirs with ours on top). It is a setting and can change later.</li><li>Proposed now: 12 of 23 use cases kept for version 1.</li><li>IDs are stable so requirements and tests can trace to them.</li></ul></div>
 </div>
 
 <div class="section" id="events"><div class="sh"><h2>Events and calendars</h2></div>
 <div class="card flush"><table>
-<tr><th>ID</th><th>Use case</th><th>What happens</th><th>Google has it?</th><th>Version 1</th></tr>
-<tr><td><b>UC-C01</b></td><td>Create, edit, delete an event</td><td>Title, time, place, notes, color</td><td>Yes</td><td><span class="pill lean">Keep</span></td></tr>
-<tr><td><b>UC-C02</b></td><td>Repeating events</td><td>Daily, weekly, monthly rules, with exceptions</td><td>Yes</td><td><span class="pill lean">Keep</span></td></tr>
-<tr><td><b>UC-C03</b></td><td>Several calendars</td><td>Own calendars with colors, show or hide</td><td>Yes</td><td><span class="pill lean">Keep</span></td></tr>
-<tr><td><b>UC-C04</b></td><td>Views</td><td>Day, week, month, agenda; on phone and desktop</td><td>Yes</td><td><span class="pill lean">Keep</span></td></tr>
-<tr><td><b>UC-C05</b></td><td>Time zones</td><td>Event time zones, travel, world clock</td><td>Yes</td><td><span class="pill lean">Keep</span></td></tr>
-<tr><td><b>UC-C06</b></td><td>Subscribe to a calendar</td><td>Holidays and public ICS feeds</td><td>Yes</td><td><span class="pill open">Later</span></td></tr>
-<tr><td><b>UC-C07</b></td><td>Search events</td><td>By words, people, dates</td><td>Yes</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><th>ID</th><th>Use case</th><th>What happens</th><th>Google has it?</th><th>Mode</th><th>Version 1</th></tr>
+<tr><td><b>UC-C01</b></td><td>Create, edit, delete an event</td><td>Title, time, place, notes, color</td><td>Yes</td><td>Wrap</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><td><b>UC-C02</b></td><td>Repeating events</td><td>Daily, weekly, monthly rules, with exceptions</td><td>Yes</td><td>Wrap</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><td><b>UC-C03</b></td><td>Several calendars</td><td>Own calendars with colors, show or hide</td><td>Yes</td><td>Wrap</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><td><b>UC-C04</b></td><td>Views</td><td>Day, week, month, agenda; on phone and desktop</td><td>Yes</td><td>Own</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><td><b>UC-C05</b></td><td>Time zones</td><td>Event time zones, travel, world clock</td><td>Yes</td><td>Wrap</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><td><b>UC-C06</b></td><td>Subscribe to a calendar</td><td>Holidays and public ICS feeds</td><td>Yes</td><td>Wrap</td><td><span class="pill open">Later</span></td></tr>
+<tr><td><b>UC-C07</b></td><td>Search events</td><td>By words, people, dates</td><td>Yes</td><td>Own</td><td><span class="pill lean">Keep</span></td></tr>
 </table></div>
 </div>
 
 <div class="section" id="people"><div class="sh"><h2>People and invitations</h2></div>
 <div class="card flush"><table>
-<tr><th>ID</th><th>Use case</th><th>What happens</th><th>Google has it?</th><th>Version 1</th></tr>
-<tr><td><b>UC-C08</b></td><td>Invite people</td><td>Standard invitations by email; RSVPs come back</td><td>Yes</td><td><span class="pill">Decide</span></td></tr>
-<tr><td><b>UC-C09</b></td><td>Find a time</td><td>Across attendees' free or busy</td><td>Yes</td><td><span class="pill open">Later</span></td></tr>
-<tr><td><b>UC-C10</b></td><td>Booking pages</td><td>Others book into Fred's free time</td><td>Yes</td><td><span class="pill open">Later</span></td></tr>
-<tr><td><b>UC-C11</b></td><td>Rooms and resources</td><td>Book rooms and equipment</td><td>Yes</td><td><span class="pill open">Later</span></td></tr>
-<tr><td><b>UC-C12</b></td><td>Shared calendars</td><td>Others see or edit a calendar</td><td>Yes</td><td><span class="pill open">Later</span></td></tr>
+<tr><th>ID</th><th>Use case</th><th>What happens</th><th>Google has it?</th><th>Mode</th><th>Version 1</th></tr>
+<tr><td><b>UC-C08</b></td><td>Invite people</td><td>Standard invitations by email; RSVPs come back</td><td>Yes</td><td>Wrap</td><td><span class="pill">Decide</span></td></tr>
+<tr><td><b>UC-C09</b></td><td>Find a time</td><td>Across attendees' free or busy</td><td>Yes</td><td>Own</td><td><span class="pill open">Later</span></td></tr>
+<tr><td><b>UC-C10</b></td><td>Booking pages</td><td>Others book into Fred's free time</td><td>Yes</td><td>Wrap</td><td><span class="pill open">Later</span></td></tr>
+<tr><td><b>UC-C11</b></td><td>Rooms and resources</td><td>Book rooms and equipment</td><td>Yes</td><td>Wrap</td><td><span class="pill open">Later</span></td></tr>
+<tr><td><b>UC-C12</b></td><td>Shared calendars</td><td>Others see or edit a calendar</td><td>Yes</td><td>Wrap</td><td><span class="pill open">Later</span></td></tr>
 </table></div>
 </div>
 
 <div class="section" id="agent"><div class="sh"><h2>The agent</h2></div>
 <div class="card flush"><table>
-<tr><th>ID</th><th>Use case</th><th>What happens</th><th>Google has it?</th><th>Version 1</th></tr>
-<tr><td><b>UC-C13</b></td><td>Schedule by voice or text</td><td>"Book 30 minutes with Bill next week"</td><td>No</td><td><span class="pill lean">Keep</span></td></tr>
-<tr><td><b>UC-C14</b></td><td>Move and cancel by conversation</td><td>"Move my 3 o'clock to tomorrow"</td><td>No</td><td><span class="pill lean">Keep</span></td></tr>
-<tr><td><b>UC-C15</b></td><td>What's my day</td><td>Spoken and on-screen summary</td><td>Partly</td><td><span class="pill lean">Keep</span></td></tr>
-<tr><td><b>UC-C16</b></td><td>Protect focus time</td><td>Keeps focus blocks and offers other times</td><td>Partly</td><td><span class="pill open">Later</span></td></tr>
-<tr><td><b>UC-C17</b></td><td>Meeting briefing</td><td>Before each meeting, from notes, documents and past meetings</td><td>No</td><td><span class="pill open">Later</span></td></tr>
-<tr><td><b>UC-C18</b></td><td>Time-box to-dos</td><td>Puts DailyNotes to-dos into free blocks with Fred's OK</td><td>No</td><td><span class="pill open">Later</span></td></tr>
-<tr><td><b>UC-C19</b></td><td>Morning tile</td><td>Today, conflicts, free blocks on the Daily Tasks tab</td><td>No</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><th>ID</th><th>Use case</th><th>What happens</th><th>Google has it?</th><th>Mode</th><th>Version 1</th></tr>
+<tr><td><b>UC-C13</b></td><td>Schedule by voice or text</td><td>"Book 30 minutes with Bill next week"</td><td>No</td><td>Own</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><td><b>UC-C14</b></td><td>Move and cancel by conversation</td><td>"Move my 3 o'clock to tomorrow"</td><td>No</td><td>Own</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><td><b>UC-C15</b></td><td>What's my day</td><td>Spoken and on-screen summary</td><td>Partly</td><td>Own</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><td><b>UC-C16</b></td><td>Protect focus time</td><td>Keeps focus blocks and offers other times</td><td>Partly</td><td>Own</td><td><span class="pill open">Later</span></td></tr>
+<tr><td><b>UC-C17</b></td><td>Meeting briefing</td><td>Before each meeting, from notes, documents and past meetings</td><td>No</td><td>Own</td><td><span class="pill open">Later</span></td></tr>
+<tr><td><b>UC-C18</b></td><td>Time-box to-dos</td><td>Puts DailyNotes to-dos into free blocks with Fred's OK</td><td>No</td><td>Own</td><td><span class="pill open">Later</span></td></tr>
+<tr><td><b>UC-C19</b></td><td>Morning tile</td><td>Today, conflicts, free blocks on the Daily Tasks tab</td><td>No</td><td>Own</td><td><span class="pill lean">Keep</span></td></tr>
 </table></div>
 </div>
 
 <div class="section" id="sync"><div class="sh"><h2>Connections</h2></div>
 <div class="card flush"><table>
-<tr><th>ID</th><th>Use case</th><th>What happens</th><th>Google has it?</th><th>Version 1</th></tr>
-<tr><td><b>UC-C20</b></td><td>Google Calendar sync</td><td>Two-way sync of Fred's Google calendar</td><td>No</td><td><span class="pill lean">Keep</span></td></tr>
-<tr><td><b>UC-C21</b></td><td>Room per meeting</td><td>DailyMeetings room link on the event</td><td>Partly</td><td><span class="pill open">Later</span></td></tr>
-<tr><td><b>UC-C22</b></td><td>Agenda per meeting</td><td>DailyDocuments agenda linked on the event</td><td>No</td><td><span class="pill open">Later</span></td></tr>
-<tr><td><b>UC-C23</b></td><td>Reminders</td><td>Before events, by notification and iMessage</td><td>Yes</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><th>ID</th><th>Use case</th><th>What happens</th><th>Google has it?</th><th>Mode</th><th>Version 1</th></tr>
+<tr><td><b>UC-C20</b></td><td>Google Calendar sync</td><td>Two-way sync of Fred's Google calendar</td><td>No</td><td>Wrap</td><td><span class="pill lean">Keep</span></td></tr>
+<tr><td><b>UC-C21</b></td><td>Room per meeting</td><td>DailyMeetings room link on the event</td><td>Partly</td><td>Wrap</td><td><span class="pill open">Later</span></td></tr>
+<tr><td><b>UC-C22</b></td><td>Agenda per meeting</td><td>DailyDocuments agenda linked on the event</td><td>No</td><td>Own</td><td><span class="pill open">Later</span></td></tr>
+<tr><td><b>UC-C23</b></td><td>Reminders</td><td>Before events, by notification and iMessage</td><td>Yes</td><td>Both</td><td><span class="pill lean">Keep</span></td></tr>
 </table></div>
 </div>
 
