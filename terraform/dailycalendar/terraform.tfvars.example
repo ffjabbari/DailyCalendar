@@ -1,0 +1,2 @@
+# Copy to terraform.tfvars (git-ignored).
+registry_bucket = "<the DailyTasks registry bucket>"

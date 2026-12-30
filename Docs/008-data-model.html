@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>008 · Data model</title>
+<link rel="stylesheet" href="cards.css">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head><body>
+<nav class="topnav"><a class="back" href="index.html">← All cards</a><span class="title">008 · Data model</span></nav>
+<div class="hero"><div class="label">Card 008 · Design · Dec 29, 2026</div><h1>DailyCalendar: data model</h1>
+<p>DailyCalendar keeps almost nothing: Google Calendar is the record. AWS holds Undo records, briefing markers and links.</p></div>
+<div class="layout"><aside class="toc"><h4>On this page</h4>
+<a href="#choice">Where it lives</a><a href="#er">Entities</a><a href="#keys">Keys</a><a href="#events">Events out and in</a><a href="#delete">Disconnect and delete</a></aside>
+<main class="main">
+<div class="section" id="choice"><div class="sh"><h2>Where it lives</h2></div>
+<div class="card"><ul><li>Events stay in Google Calendar and are read live. DailyCalendar stores only Undo records, briefing markers and inbox IDs.</li><li>DynamoDB on demand, one table, point-in-time recovery: nothing to pay while idle.</li><li>The Google connection is shared with DailyDocuments (one encrypted setting).</li></ul></div>
+</div>
+
+<div class="section" id="er"><div class="sh"><h2>Entities</h2></div>
+<div class="diagram"><h4>What is stored</h4><div class="mermaid">
+%%{init: {'themeVariables': {'primaryColor':'#e8eef7','mainBkg':'#e8eef7','nodeBorder':'#0c2340','primaryTextColor':'#0c2340','lineColor':'#475569'}}}%%
+erDiagram
+    USER ||--o{ UNDO : "can undo"
+    USER ||--o{ BRIEFED : "was briefed"
+    EVENT ||--o{ LINK : "has"
+    USER ||--o{ INBOX_EVENT : "received"
+</div></div>
+<div class="card flush"><table>
+<tr><th>Entity</th><th>What it holds</th></tr>
+<tr><td><b>EVENT</b></td><td>Read live from Google Calendar (not stored): title, time, people, location, description, attachments</td></tr>
+<tr><td><b>UNDO</b></td><td>What the assistant changed and how to reverse it: the action, the event, its state before; kept 24 hours</td></tr>
+<tr><td><b>BRIEFED</b></td><td>Which events already had their iPhone briefing; kept 2 days</td></tr>
+<tr><td><b>LINK</b></td><td>Stored in Google itself: attachments on the event, and a note link in its description</td></tr>
+<tr><td><b>INBOX_EVENT</b></td><td>The ID of each event received, so each acts once (kept 7 days)</td></tr>
+</table></div>
+</div>
+
+<div class="section" id="keys"><div class="sh"><h2>Keys</h2></div>
+<div class="card flush"><table>
+<tr><th>Item</th><th>PK</th><th>SK</th><th>Use</th></tr>
+<tr><td><b>Undo</b></td><td>USER#fred</td><td>UNDO#&lt;time&gt;#&lt;id&gt;</td><td>Latest first; TTL 24 hours</td></tr>
+<tr><td><b>Briefed</b></td><td>BRIEF#&lt;event id&gt;#&lt;start&gt;</td><td>META</td><td>Conditional write: one briefing per event start; TTL 2 days</td></tr>
+<tr><td><b>Inbox event</b></td><td>INBOX#&lt;event id&gt;</td><td>META</td><td>Conditional write: acts once; TTL 7 days</td></tr>
+</table></div>
+</div>
+
+<div class="section" id="events"><div class="sh"><h2>Events out and in</h2></div>
+<div class="card flush"><table>
+<tr><th>Event out</th><th>When</th><th>Carries</th><th>Used by</th></tr>
+<tr><td><b>calendar.event.created</b></td><td>The assistant or a note adds an event</td><td>event ID, title, start, note ID</td><td>DailyNotes (link back), later DailyMeetings</td></tr>
+<tr><td><b>calendar.agenda.requested</b></td><td>Make agenda</td><td>event ID, title, start, people</td><td>DailyDocuments (writes and attaches the agenda)</td></tr>
+</table></div>
+<div class="card flush"><table>
+<tr><th>Event in</th><th>From</th><th>Does</th></tr>
+<tr><td><b>note.meeting.detected</b></td><td>DailyNotes → Calendar</td><td>The event in Google Calendar, linked to the note (IU-02)</td></tr>
+<tr><td><b>document.created (how: agenda)</b></td><td>DailyDocuments</td><td>Nothing to do: the agenda is already attached to the event</td></tr>
+</table></div>
+<div class="note">Events carry IDs, titles and links, never an event's description.</div>
+</div>
+
+<div class="section" id="delete"><div class="sh"><h2>Disconnect and delete</h2></div>
+<div class="card"><ul><li>Disconnecting Google in DailyDocuments stops both apps; nothing in Google is removed.</li><li>Undo records and briefing markers expire on their own (24 hours, 2 days).</li></ul></div>
+</div>
+
+</main></div>
+<script src="cards.js"></script>
+</body></html>

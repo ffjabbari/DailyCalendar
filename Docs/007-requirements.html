@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>007 · Requirements</title>
+<link rel="stylesheet" href="cards.css">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head><body>
+<nav class="topnav"><a class="back" href="index.html">← All cards</a><span class="title">007 · Requirements</span></nav>
+<div class="hero"><div class="label">Card 007 · Design · Dec 29, 2026</div><h1>DailyCalendar: requirements</h1>
+<p>Version 1 is a day and week view over Fred's Google Calendar with an assistant that does what he types at once (with Undo), links each event to its documents and notes, makes agendas, adds drafts from DailyNotes, and briefs him on the iPhone 10 minutes before.</p></div>
+<div class="layout"><aside class="toc"><h4>On this page</h4>
+<a href="#how">How to read this</a><a href="#fr">Functional requirements</a><a href="#nfr">Quality targets</a><a href="#build">Version 1 build choices</a><a href="#settings">Settings</a><a href="#accept">Done means</a></aside>
+<main class="main">
+<div class="section" id="how"><div class="sh"><h2>How to read this</h2></div>
+<div class="card"><ul><li>Fred's calendar stays Google Calendar; he keeps using its apps (Mode: Wrap, card 003).</li><li>One Google connection serves DailyDocuments and DailyCalendar (Fred connects once).</li><li>Fred chose speed over approval: a typed or spoken request is carried out at once, and every change has Undo.</li><li>Version 1a is Google only; 1b adds Outlook and focus time.</li></ul></div>
+</div>
+
+<div class="section" id="fr"><div class="sh"><h2>Functional requirements</h2></div>
+<div class="card flush"><table>
+<tr><th>ID</th><th>Requirement</th><th>Traces to</th><th>Priority</th></tr>
+<tr><td><b style="white-space:nowrap">FR-C01</b></td><td>Today and the next 7 days from every calendar Fred shows in Google, in St. Louis time</td><td>UC-C01, UC-C03, UC-C04</td><td style="white-space:nowrap"><span class="pill lean">Must · 1a</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C02</b></td><td>Each event shows its documents (attachments and matching files from DailyDocuments) and notes (matching notes and open to-dos)</td><td>IU-20, IU-21</td><td style="white-space:nowrap"><span class="pill lean">Must · 1a</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C03</b></td><td>Make agenda: a Google Doc from the agenda template and Fred's notes, attached to the event</td><td>UC-C22, IU-11, IU-20</td><td style="white-space:nowrap"><span class="pill lean">Must · 1a</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C04</b></td><td>Attach any document from the DailyDocuments list to an event</td><td>IU-20</td><td style="white-space:nowrap"><span class="pill lean">Must · 1a</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C05</b></td><td>Do what Fred types: book, move, cancel, rename an event, at once, with Undo</td><td>UC-C01, UC-C13, UC-C14</td><td style="white-space:nowrap"><span class="pill lean">Must · 1a</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C06</b></td><td>Answer "when am I free" and "what's my day like" from the real calendar, inside working hours</td><td>UC-C09, UC-C15</td><td style="white-space:nowrap"><span class="pill lean">Must · 1a</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C07</b></td><td>Invite people only by an email the calendar already knows from Fred's events, or one he types</td><td>UC-C08</td><td style="white-space:nowrap"><span class="pill lean">Must · 1a</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C08</b></td><td>A meeting found in a note (→ Calendar in DailyNotes) is added to Google Calendar, linked to the note</td><td>IU-02</td><td style="white-space:nowrap"><span class="pill lean">Must · 1a</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C09</b></td><td>10 minutes before an event: a briefing to the iPhone (who, agenda link, open to-dos), with its own switch</td><td>UC-C17, IU-25</td><td style="white-space:nowrap"><span class="pill lean">Must · 1a</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C10</b></td><td>Morning task: today's events, the first one, and overlaps</td><td>UC-C19</td><td style="white-space:nowrap"><span class="pill lean">Must · 1a</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C11</b></td><td>Outlook calendar through Microsoft Graph; focus time kept and defended; to-dos time-boxed into free blocks</td><td>UC-C16, UC-C18, IU-01, IU-27</td><td style="white-space:nowrap"><span class="pill lean">Must · 1b</span></td></tr>
+<tr><td><b style="white-space:nowrap">FR-C12</b></td><td>Booking pages; travel time; follow-up holds after meetings</td><td>UC-C10, UC-C11, IU-12</td><td style="white-space:nowrap"><span class="pill open">Later</span></td></tr>
+</table></div>
+</div>
+
+<div class="section" id="nfr"><div class="sh"><h2>Quality targets</h2></div>
+<div class="card flush"><table>
+<tr><th>ID</th><th>Quality</th><th>Target</th></tr>
+<tr><td><b>NFR-C1</b></td><td>Reversible</td><td>Every change made by the assistant has Undo for 24 hours</td></tr>
+<tr><td><b>NFR-C2</b></td><td>Privacy</td><td>Events are read live from Google; AWS keeps only Undo records (1 day), briefing markers (2 days) and links</td></tr>
+<tr><td><b>NFR-C3</b></td><td>Access</td><td>Only behind the website's sign-in with MFA</td></tr>
+<tr><td><b>NFR-C4</b></td><td>Cost</td><td>Under $1 a month (the briefing check runs every 5 minutes, inside the free tier)</td></tr>
+<tr><td><b>NFR-C5</b></td><td>Speed</td><td>The week view in under 2 seconds; a typed request done in under 10</td></tr>
+</table></div>
+</div>
+
+<div class="section" id="build"><div class="sh"><h2>Version 1 build choices</h2></div>
+<div class="card flush"><table>
+<tr><th>Part</th><th>Version 1</th><th>Later, by a setting</th></tr>
+<tr><td><b>Calendar</b></td><td>Google Calendar API with the shared Google connection</td><td>Outlook through Microsoft Graph in 1b</td></tr>
+<tr><td><b>Assistant</b></td><td>Nova Lite turns the request into one checked action (create, move, cancel, rename, free, answer)</td><td>Any Bedrock model, by setting</td></tr>
+<tr><td><b>Links</b></td><td>Word match on title and people against DailyDocuments' index and DailyNotes</td><td>Meaning search, by setting</td></tr>
+<tr><td><b>Agenda</b></td><td>Asked of DailyDocuments by an event (calendar.agenda.requested); it writes the Doc and attaches it</td><td>Same</td></tr>
+<tr><td><b>Briefing</b></td><td>A check every 5 minutes; the briefing goes into DailyNotes' phone queue</td><td>Per-event schedules</td></tr>
+</table></div>
+</div>
+
+<div class="section" id="settings"><div class="sh"><h2>Settings</h2></div>
+<div class="card"><b>DailyCalendar settings (SSM Parameter Store)</b><pre class="code">/daily/dailycalendar/features/{command,agenda,briefing}/enabled   true
+/daily/dailycalendar/hours/start   08:00      working hours for "when am I free"
+/daily/dailycalendar/hours/end     18:00
+/daily/dailycalendar/agent/model   us.amazon.nova-lite-v1:0
+/daily/dailynotes/phone/briefings  true       the iPhone switch
+/daily/suite/integrations/IU-02/enabled   true</pre></div>
+</div>
+
+<div class="section" id="accept"><div class="sh"><h2>Done means</h2></div>
+<div class="card"><ol><li>Fred sees today and this week from Google Calendar on the Mac and the iPhone.</li><li>Each event lists its documents and notes; Make agenda attaches a Doc to the event.</li><li>"Book 30 minutes with Alex Tuesday at 10" appears in Google Calendar at once; Undo removes it.</li><li>"When am I free Thursday for an hour?" answers from the real calendar.</li><li>→ Calendar in DailyNotes adds the event, linked to the note.</li><li>A briefing reaches the iPhone before an event.</li></ol></div>
+</div>
+
+</main></div>
+<script src="cards.js"></script>
+</body></html>
