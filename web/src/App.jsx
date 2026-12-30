@@ -138,7 +138,7 @@ export default function App() {
         <span><a href="/docs2/dailynotes/">DailyNotes</a> · <a href="/docs2/dailydocuments/">DailyDocuments</a> · <a href="/docs2/dailytasks/">Daily Tasks</a></span></nav>
       <main className="wrap">
         {error === 'signin' ? <div className="error">Your sign-in has expired. <a href="/docs2/dailycalendar/">Sign in again</a>.</div>
-          : error && <div className="error">{error} {/Connect Google/.test(error) && <a href="/docs2/dailydocuments/">Open DailyDocuments</a>} <button className="link" onClick={() => setError('')}>dismiss</button></div>}
+          : error && <div className="error">{error} {/Connect Google/.test(error) && <a className="btn-inline" href="/docs2/dailydocuments/api/google/start">Connect Google (add Calendar)</a>} <button className="link" onClick={() => setError('')}>dismiss</button></div>}
         {notice && <div className="notice">{notice} <button className="link" onClick={() => setNotice('')}>dismiss</button></div>}
         <Ask onDone={load} setError={setError} />
         <Changes items={changes} onUndo={undo} />

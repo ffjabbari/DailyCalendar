@@ -33,3 +33,4 @@ footer { text-align:center; color:var(--grey); font-size:12px; margin:20px 0 8px
 .changes ul { list-style:none; margin:0; padding:0; } .changes li { display:flex; gap:10px; align-items:center; padding:4px 0; font-size:14px; } .changes li span:first-child { flex:1; }
 button.link { background:none; color:var(--blue); padding:0 4px; }
 @media (max-width:760px) { .event .when { width:62px; } }
+.btn-inline { display:inline-block; background:var(--navy); color:#fff !important; text-decoration:none; border-radius:6px; padding:4px 12px; margin:0 6px; }
