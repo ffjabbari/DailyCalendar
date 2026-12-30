@@ -228,3 +228,16 @@ def test_missing_calendar_permission_says_what_to_do(w):
     with pytest.raises(GoogleError, match="Connect Google again"):
         route("GET", "/events", {}, {}, w["ctx"])
     assert "Calendar API" in SCOPE_HINT
+
+
+def test_matching_ignores_my_own_name_needs_two_words_and_drops_repeats(w):
+    from dailycalendar.handlers import view
+    docs = [{"id": "a", "title": "Quit Claim Deed - Fred Jabbari"}, {"id": "b", "title": "Direct Deposit Form.pdf"}, {"id": "c", "title": "Direct Deposit Form.pdf"},
+            {"id": "d", "title": "Deposit slip"}, {"id": "e", "title": "Mike sidebar notes"}]
+    inv = {"id": "x", "summary": "Reoccuring invite with Fred Jabbari", "start": {"dateTime": T(30, 15)}, "end": {"dateTime": T(30, 16)},
+           "attendees": [{"email": "aditya.chauhan@telus.com"}, {"email": "fred@x.com", "self": True}]}
+    assert view("primary", inv, docs, [])["documents"] == []
+    pay = {"id": "y", "summary": "Pay off card, direct deposit to account", "start": {"dateTime": T(30, 9)}, "end": {"dateTime": T(30, 10)}}
+    assert [d["id"] for d in view("primary", pay, docs, [])["documents"]] == ["b"]
+    mpc = {"id": "z", "summary": "Mpc with Mike", "start": {"dateTime": T(30, 9)}, "end": {"dateTime": T(30, 10)}}
+    assert [d["id"] for d in view("primary", mpc, docs, [])["documents"]] == ["e"]

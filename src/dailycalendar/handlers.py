@@ -18,7 +18,8 @@ from dailycalendar.agent import TZ, end_of, local, start_of
 from dailycalendar.gcal import Calendar, GoogleError
 API_PREFIX = "/docs2/dailycalendar/api"
 SITE = "https://ffjconsultingllc.com"
-STOP = {"with", "about", "meeting", "call", "sync", "from", "that", "this", "the", "and", "for", "weekly", "daily", "review", "update"}
+OWNER = {"fred", "jabbari", "ffjabbari"}  # Fred's own names never count as a match (they are on half his files)
+STOP = {"invite", "reoccuring", "recurring", "every", "with", "about", "meeting", "call", "sync", "from", "that", "this", "the", "and", "for", "weekly", "daily", "review", "update"}
 
 
 class UserError(ValueError):
@@ -72,20 +73,31 @@ def window(ctx: Ctx, days_before: int, days_after: int) -> list[tuple[str, dict]
     return sorted(out, key=lambda ce: start_of(ce[1]))
 
 
-def words(e: dict) -> list[str]:
-    title = [w for w in re.findall(r"[a-z0-9]{4,}", (e.get("summary") or "").lower()) if w not in STOP]
-    names = [(a.get("displayName") or a.get("email", "").split("@")[0]).split()[0].lower() for a in e.get("attendees", []) if not a.get("self")]
-    return list(dict.fromkeys(title + [n for n in names if len(n) > 2]))
+def words(e: dict) -> tuple[list[str], list[str]]:
+    """Title words and the guests' first names, without stop words, numbers or Fred's own names."""
+    title = [w for w in re.findall(r"[a-z][a-z0-9]{3,}", (e.get("summary") or "").lower()) if w not in STOP and w not in OWNER]
+    names = [re.split(r"[ ._-]", (a.get("displayName") or a.get("email", "").split("@")[0]).strip().lower())[0] for a in e.get("attendees", []) if not a.get("self")]
+    return list(dict.fromkeys(title)), [n for n in dict.fromkeys(names) if len(n) > 2 and n not in OWNER]
 
 
-def matches(items: list[dict], ws: list[str], text, k: int) -> list[dict]:
-    scored = []
+def matches(items: list[dict], ws: tuple[list[str], list[str]], text, k: int) -> list[dict]:
+    """Two title words, or one guest's name, must appear; one title word alone is enough only for a one-word title."""
+    title, names = ws
+    need = 1 if len(title) <= 1 else 2
+    scored, seen = [], set()
     for it in items:
         h = text(it).lower()
-        s = sum(1 for w in ws if re.search(rf"\b{re.escape(w)}", h))
-        if s:
-            scored.append((s, it))
-    return [it for _, it in sorted(scored, key=lambda x: -x[0])[:k]]
+        t = sum(1 for w in title if re.search(rf"\b{re.escape(w)}", h))
+        n = sum(1 for w in names if re.search(rf"\b{re.escape(w)}\b", h))
+        if t >= need or n:
+            scored.append((t + 2 * n, it))
+    out = []
+    for _, it in sorted(scored, key=lambda x: -x[0]):
+        key = (it.get("title") or "").strip().lower()
+        if key not in seen:
+            seen.add(key)
+            out.append(it)
+    return out[:k]
 
 
 def view(cal_id: str, e: dict, docs: list[dict], notes: list[dict]) -> dict:

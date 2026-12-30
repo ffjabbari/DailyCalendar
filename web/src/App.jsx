@@ -94,12 +94,12 @@ function Event({ e, docs, act }) {
           {e.notes.map((n) => <a key={n.id} className="chip note" href={`/docs2/dailynotes/#note-${n.id}`}>📝 {n.title}</a>)}
         </div>}
         {e.todos.length > 0 && <ul className="todos">{e.todos.map((t, i) => <li key={i}>☐ {t.text}{t.due ? <span className="muted"> · {t.due}</span> : ''}</li>)}</ul>}
-        <div className="actions">
+        {!(e.all_day && e.people.length === 0) && <div className="actions">
           <button className="link" onClick={() => act('agenda', e)}>Make agenda</button>
           <button className="link" onClick={() => setPicking(!picking)}>Attach document</button>
           {picking && <select autoFocus defaultValue="" onChange={(x) => { setPicking(false); if (x.target.value) act('attach', e, x.target.value) }} aria-label="Document">
             <option value="">Pick a document…</option>{docs.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}</select>}
-        </div>
+        </div>}
       </div>
     </li>
   )
@@ -148,10 +148,11 @@ export default function App() {
             <button className="ghost" onClick={load}>Refresh</button>
           </div>
           {!data ? <p className="muted">{error ? '' : 'Loading…'}</p> : data.days.length === 0 ? <p className="muted">Nothing on your calendar.</p>
-            : data.days.map((d) => (
+            : (data.days[0]?.date === data.today ? data.days : [{ date: data.today, events: [] }, ...data.days]).map((d) => (
               <div key={d.date} className="day">
                 <h3>{dayTitle(d.date, data.today)}</h3>
-                <ul className="events">{d.events.map((e) => <Event key={`${e.calendar_id}/${e.id}`} e={e} docs={docs} act={act} />)}</ul>
+                {d.events.length === 0 ? <p className="muted">Nothing on your calendar.</p>
+                  : <ul className="events">{d.events.map((e) => <Event key={`${e.calendar_id}/${e.id}`} e={e} docs={docs} act={act} />)}</ul>}
               </div>))}
         </section>
         <footer>DailyCalendar · part of the Daily suite · your events stay in Google Calendar · a briefing reaches your iPhone 10 minutes before each meeting</footer>
